@@ -12,12 +12,20 @@ BOT_TOKEN = os.environ.get("DISCORD_BOT_TOKEN", "")
 MONGO_URL = os.environ.get("MONGO_URL", "")
 REDIRECT_URI = os.environ.get("REDIRECT_URI", "")  # ex: https://teu-cloud.onrender.com/api/auth/callback
 
+# Mongo
+mongo = None
+db = None
 try:
-    db = mongo.get_default_database() if mongo else None
-except Exception:
+    if MONGO_URL:
+        mongo = MongoClient(MONGO_URL)
+        try:
+            db = mongo.get_default_database()
+        except Exception:
+            db = mongo["relikia"]
+except Exception as e:
+    print(f"Erro Mongo init: {e}")
+    mongo = None
     db = None
-if db is None and mongo is not None:
-    db = mongo["relikia"]
 
 def parse_state(state):
     # tenta 3 formatos: base64(json), json puro, "guild_id:user_id"
