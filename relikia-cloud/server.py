@@ -12,10 +12,10 @@ BOT_TOKEN = os.environ.get("DISCORD_BOT_TOKEN", "")
 MONGO_URL = os.environ.get("MONGO_URL", "")
 REDIRECT_URI = os.environ.get("REDIRECT_URI", "")  # ex: https://teu-cloud.onrender.com/api/auth/callback
 
-# Mongo
-mongo = MongoClient(MONGO_URL) if MONGO_URL else None
-# usa o banco que vier na URL, se não vier usa "relikia"
-db = mongo.get_default_database() if mongo else None
+try:
+    db = mongo.get_default_database() if mongo else None
+except Exception:
+    db = None
 if db is None and mongo is not None:
     db = mongo["relikia"]
 
