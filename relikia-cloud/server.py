@@ -6,6 +6,21 @@ from pymongo import MongoClient
 from flask_socketio import SocketIO, emit
 
 app = Flask(__name__)
+socketio = SocketIO(app, cors_allowed_origins="*")
+
+@socketio.on('connect')
+def handle_connect():
+    print("Bot conectado via SocketIO")
+    emit('connected', {'ok': True})
+
+@socketio.on('disconnect')
+def handle_disconnect():
+    print("Bot desconectou")
+
+@socketio.on('auth_log')
+def handle_auth_log(data):
+    print(f"Auth log recebido: {data}")
+    emit('auth_log_received', {'ok': True})
 
 CLIENT_ID = os.environ.get("DISCORD_CLIENT_ID", "")
 CLIENT_SECRET = os.environ.get("DISCORD_CLIENT_SECRET", "")
